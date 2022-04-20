@@ -6,6 +6,7 @@ import java.util.Set;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.ClaimAccessor;
 import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
@@ -86,7 +87,10 @@ public class OAuth2RefreshTokenAuthenticationProvider implements AuthenticationP
         DefaultOAuth2TokenContext.Builder tokenContextBuilder = DefaultOAuth2TokenContext.builder()
             .principal(authorization.getAttribute(Principal.class.getName()))
             .providerContext(ProviderContextHolder.getProviderContext())
-            .authorizedScopes(scopes);
+            .authorization(authorization)
+            .authorizedScopes(scopes)
+            .authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
+            .authorizationGrant(refreshTokenAuthentication);
 
         OAuth2Authorization.Builder authorizationBuilder = OAuth2Authorization.from(authorization);
 
