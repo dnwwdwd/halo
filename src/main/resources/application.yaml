@@ -6,10 +6,6 @@ spring:
   output:
     ansi:
       enabled: always
-  devtools:
-    restart:
-      enabled: true
-      log-condition-evaluation-delta: false
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
 
@@ -34,20 +30,14 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
-  flyway:
-    enabled: true
-    locations:
-      - classpath:db/migration/common
-      - classpath:db/migration/{vendor}
+
 halo:
   security:
     oauth2:
       jwt:
         public-key-location: classpath:app.pub
         private-key-location: classpath:app.key
-logging:
-  level:
-    run.halo.app: DEBUG
-    org.hibernate: INFO
-    org.hibernate.type.descriptor.sql.BasicBinder: INFO
-    org.hibernate.type.descriptor.sql.BasicExtractor: INFO
+
+springdoc:
+  api-docs:
+    enabled: false
