@@ -1,11 +1,9 @@
 package run.halo.app.theme.finders.vo;
 
-import java.time.Instant;
 import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.experimental.SuperBuilder;
 import org.springframework.util.Assert;
 import run.halo.app.core.extension.Post;
 
@@ -16,48 +14,13 @@ import run.halo.app.core.extension.Post;
  * @since 2.0.0
  */
 @Data
-@Builder
-public class PostVo {
-
-    String name;
-
-    String title;
-
-    String slug;
-
-    String owner;
-
-    String template;
-
-    String cover;
-
-    Boolean published;
-
-    Instant publishTime;
-
-    Boolean pinned;
-
-    Boolean allowComment;
-
-    Post.VisibleEnum visible;
-
-    Integer version;
-
-    Integer priority;
-
-    String excerpt;
+@SuperBuilder
+@EqualsAndHashCode(callSuper = true)
+public class PostVo extends BasePostVo {
 
     List<CategoryVo> categories;
 
     List<TagVo> tags;
-
-    List<Map<String, String>> htmlMetas;
-
-    String permalink;
-
-    List<Contributor> contributors;
-
-    Map<String, String> annotations;
 
     /**
      * Convert {@link Post} to {@link PostVo}.
@@ -91,9 +54,5 @@ public class PostVo {
             .excerpt(postStatus.getExcerpt())
             .contributors(List.of())
             .build();
-    }
-
-    static <T> List<T> nullSafe(List<T> t) {
-        return Objects.requireNonNullElse(t, List.of());
     }
 }
