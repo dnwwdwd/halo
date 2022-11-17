@@ -1,13 +1,12 @@
 package run.halo.app.theme.finders.vo;
 
 import java.util.List;
-import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import lombok.experimental.SuperBuilder;
 import org.springframework.util.Assert;
 import run.halo.app.core.extension.Post;
-import run.halo.app.extension.MetadataOperator;
 
 /**
  * A value object for {@link Post}.
@@ -16,28 +15,12 @@ import run.halo.app.extension.MetadataOperator;
  * @since 2.0.0
  */
 @Data
-@Builder
+@SuperBuilder
 @ToString
-@EqualsAndHashCode
-public class PostVo {
-
-    private MetadataOperator metadata;
-
-    private Post.PostSpec spec;
-
-    private Post.PostStatus status;
+@EqualsAndHashCode(callSuper = true)
+public class PostVo extends ListedPostVo {
 
     private ContentVo content;
-
-    private List<CategoryVo> categories;
-
-    private List<TagVo> tags;
-
-    private List<Contributor> contributors;
-
-    private Contributor owner;
-
-    private StatsVo stats;
 
     /**
      * Convert {@link Post} to {@link PostVo}.
@@ -57,6 +40,23 @@ public class PostVo {
             .tags(List.of())
             .contributors(List.of())
             .content(new ContentVo(null, null))
+            .build();
+    }
+
+    /**
+     * Convert {@link Post} to {@link PostVo}.
+     */
+    public static PostVo from(ListedPostVo postVo) {
+        return builder()
+            .metadata(postVo.getMetadata())
+            .spec(postVo.getSpec())
+            .status(postVo.getStatus())
+            .categories(postVo.getCategories())
+            .tags(postVo.getTags())
+            .contributors(postVo.getContributors())
+            .owner(postVo.getOwner())
+            .stats(postVo.getStats())
+            .content(new ContentVo("", ""))
             .build();
     }
 }

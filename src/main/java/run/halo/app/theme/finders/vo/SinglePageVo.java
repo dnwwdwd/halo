@@ -1,13 +1,12 @@
 package run.halo.app.theme.finders.vo;
 
 import java.util.List;
-import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import lombok.experimental.SuperBuilder;
 import org.springframework.util.Assert;
 import run.halo.app.core.extension.SinglePage;
-import run.halo.app.extension.MetadataOperator;
 
 /**
  * A value object for {@link SinglePage}.
@@ -16,24 +15,12 @@ import run.halo.app.extension.MetadataOperator;
  * @since 2.0.0
  */
 @Data
-@Builder
+@SuperBuilder
 @ToString
-@EqualsAndHashCode
-public class SinglePageVo {
-
-    private MetadataOperator metadata;
-
-    private SinglePage.SinglePageSpec spec;
-
-    private SinglePage.SinglePageStatus status;
+@EqualsAndHashCode(callSuper = true)
+public class SinglePageVo extends ListedSinglePageVo {
 
     private ContentVo content;
-
-    private StatsVo stats;
-
-    private List<Contributor> contributors;
-
-    private Contributor owner;
 
     /**
      * Convert {@link SinglePage} to {@link SinglePageVo}.
