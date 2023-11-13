@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from "vue-router";
-import NotFound from "@console/views/exceptions/NotFound.vue";
-import Forbidden from "@console/views/exceptions/Forbidden.vue";
+import NotFound from "@/views/exceptions/NotFound.vue";
+import Forbidden from "@/views/exceptions/Forbidden.vue";
 import BasicLayout from "@console/layouts/BasicLayout.vue";
 import Setup from "@console/views/system/Setup.vue";
 import Redirect from "@console/views/system/Redirect.vue";

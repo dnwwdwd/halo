@@ -15,11 +15,9 @@ import { reset } from "@formkit/core";
 // hooks
 import { setFocus } from "@/formkit/utils/focus";
 import AnnotationsForm from "@/components/form/AnnotationsForm.vue";
-import { useUserStore } from "@/stores/user";
 import { useI18n } from "vue-i18n";
 import { useQueryClient } from "@tanstack/vue-query";
 
-const userStore = useUserStore();
 const { t } = useI18n();
 const queryClient = useQueryClient();
 
@@ -103,16 +101,10 @@ const handleUpdateUser = async () => {
   try {
     saving.value = true;
 
-    if (props.user?.metadata.name === userStore.currentUser?.metadata.name) {
-      await apiClient.user.updateCurrentUser({
-        user: formState.value,
-      });
-    } else {
-      await apiClient.extension.user.updatev1alpha1User({
-        name: formState.value.metadata.name,
-        user: formState.value,
-      });
-    }
+    await apiClient.extension.user.updatev1alpha1User({
+      name: formState.value.metadata.name,
+      user: formState.value,
+    });
 
     onVisibleChange(false);
 

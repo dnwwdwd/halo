@@ -7,7 +7,6 @@ import { apiClient } from "@/utils/api-client";
 import cloneDeep from "lodash.clonedeep";
 import { reset } from "@formkit/core";
 import { setFocus } from "@/formkit/utils/focus";
-import { useUserStore } from "@/stores/user";
 
 const props = withDefaults(
   defineProps<{
@@ -24,8 +23,6 @@ const emit = defineEmits<{
   (event: "update:visible", visible: boolean): void;
   (event: "close"): void;
 }>();
-
-const userStore = useUserStore();
 
 interface PasswordChangeFormState {
   password: string;
@@ -70,17 +67,10 @@ const handleChangePassword = async () => {
     const changePasswordRequest = cloneDeep(formState.value);
     delete changePasswordRequest.password_confirm;
 
-    if (props.user?.metadata.name === userStore.currentUser?.metadata.name) {
-      await apiClient.user.changePassword({
-        name: "-",
-        changePasswordRequest,
-      });
-    } else {
-      await apiClient.user.changePassword({
-        name: props.user?.metadata.name || "",
-        changePasswordRequest,
-      });
-    }
+    await apiClient.user.changePassword({
+      name: props.user?.metadata.name || "",
+      changePasswordRequest,
+    });
 
     onVisibleChange(false);
   } catch (e) {
