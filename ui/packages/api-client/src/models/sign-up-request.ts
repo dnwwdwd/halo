@@ -24,14 +24,20 @@ import { User } from "./user";
 export interface SignUpRequest {
   /**
    *
-   * @type {string}
+   * @type {any}
    * @memberof SignUpRequest
    */
-  password: string;
+  password: any;
   /**
    *
    * @type {User}
    * @memberof SignUpRequest
    */
   user: User;
+  /**
+   *
+   * @type {any}
+   * @memberof SignUpRequest
+   */
+  verifyCode?: any;
 }
