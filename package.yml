@@ -1,0 +1,14 @@
+package: cloud.lazycat.app.halo-blog
+version: 2.21.0
+name: Halo
+description: Halo blog CMS running in LazyCat with embedded JRE 21.
+license: GPL-3.0
+homepage: https://www.halo.run/
+author: Halo OSS Team
+locales:
+  zh-CN:
+    name: Halo
+    description: 在 LazyCat 中运行的 Halo 博客系统（内置 JRE 21）
+  en-US:
+    name: Halo
+    description: Halo blog CMS running in LazyCat with embedded JRE 21.

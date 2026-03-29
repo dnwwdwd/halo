@@ -1,0 +1,29 @@
+lzc-sdk-version: "0.1"
+package: cloud.lazycat.app.halo-blog
+version: 2.21.0
+name: Halo
+description: Halo blog CMS running in LazyCat with embedded JRE 21.
+usage: Open /console to complete setup and manage your Halo site.
+locales:
+  zh-CN:
+    name: Halo
+    description: 在 LazyCat 中运行的 Halo 博客系统（内置 JRE 21）
+    usage: 打开 /console 完成初始化并管理站点。
+  en-US:
+    name: Halo
+    description: Halo blog CMS running in LazyCat with embedded JRE 21.
+    usage: Open /console to complete setup and manage your Halo site.
+license: GPL-3.0
+homepage: https://www.halo.run/
+author: Halo OSS Team
+application:
+  image: registry.lazycat.cloud/u30387910/library/debian:bf0d6fdbaf8e18c3
+  subdomain: halo
+  background_task: false
+  public_path:
+    - /lzcapp/var
+  upstreams:
+    - location: /
+      backend: http://127.0.0.1:8090
+      disable_trim_location: true
+      backend_launch_command: /bin/sh /lzcapp/pkg/content/lzc/run.sh
